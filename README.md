@@ -3,11 +3,18 @@
 **TL;DR — one command, no cloning, no merging:**
 
 ```bash
+ollama run bluehawana/deepseek-v4-flash:iq2_m
+```
+
+Also available straight from Hugging Face:
+
+```bash
 ollama run hf.co/bluehawana/DeepSeek-V4-Flash-0731-IQ2_M-GGUF
 ```
 
-That pulls a single-file IQ2_M quant (~104 GB) and runs it. Tested on a MacBook
-Pro M5 Max with 128 GB unified memory: loads in ~25 s, answers immediately.
+Either pulls a single-file IQ2_M quant (~104 GB) and runs it. Tested on a
+MacBook Pro M5 Max with 128 GB unified memory: loads in ~25 s, answers
+immediately.
 
 ## Why this repo exists
 

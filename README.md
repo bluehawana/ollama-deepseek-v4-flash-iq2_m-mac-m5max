@@ -82,7 +82,8 @@ Three things line up:
 2. **Quantization-aware training.** The official checkpoint already stores its
    experts in 4-bit MXFP4 — the model was *trained* to live at low precision.
    That's why IQ2_M (2.79 bits/expert, 104 GB) still matches the full model's
-   top-1 token choice 83.6% of the time.
+   top-1 token choice 83.6% of the time (per AtomicChat's KL-divergence
+   measurements on their model card).
 3. **Apple unified memory.** No consumer GPU has 104 GB of VRAM, but a Mac's
    GPU addresses all 128 GB of system RAM at full bandwidth. A single laptop
    replaces a multi-GPU server for memory-bound inference.
@@ -105,7 +106,12 @@ llama-server -m DeepSeek-V4-Flash-0731-IQ2_M.gguf --jinja \
 
 ## Credits & license
 
-- Inspiration: [@rohanpaul_ai's post on X](https://x.com/rohanpaul_ai/status/2084458010307629118) — this whole project started from it
+**We did not create, train, or quantize this model.** Our contribution is
+merging AtomicChat's shards into one file (a byte-preserving
+`llama-gguf-split --merge`), re-hosting it for Ollama, and writing down the
+steps. All quality numbers quoted here are AtomicChat's measurements.
+
+- Discovery: [@rohanpaul_ai's post on X](https://x.com/rohanpaul_ai/status/2084458010307629118) — this whole project started from it
 - Base model: [deepseek-ai/DeepSeek-V4-Flash-0731](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731) (MIT)
 - Quantization + imatrix: [AtomicChat](https://huggingface.co/AtomicChat/DeepSeek-V4-Flash-0731-GGUF) (MIT)
 - Merge tooling: [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-gguf-split`

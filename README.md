@@ -71,6 +71,38 @@ run is the meaningful prefill figure.
 - Smaller quants in the source repo (`AD-IQ2_S`, `AD-IQ2_XS`, `AD-IQ1_M_XL`)
   trade quality for headroom; same recipe, change `QUANT=`.
 
+## Why a 284B model runs on a laptop at all
+
+Three things line up:
+
+1. **Mixture of Experts.** DeepSeek-V4-Flash has 284B total parameters but only
+   **13B active per token** (6 of 256 routed experts + 1 shared). Each token
+   touches ~5% of the weights, so it generates like a 13B model (~33 tok/s here)
+   while carrying 284B worth of knowledge.
+2. **Quantization-aware training.** The official checkpoint already stores its
+   experts in 4-bit MXFP4 — the model was *trained* to live at low precision.
+   That's why IQ2_M (2.79 bits/expert, 104 GB) still matches the full model's
+   top-1 token choice 83.6% of the time.
+3. **Apple unified memory.** No consumer GPU has 104 GB of VRAM, but a Mac's
+   GPU addresses all 128 GB of system RAM at full bandwidth. A single laptop
+   replaces a multi-GPU server for memory-bound inference.
+
+## Known caveat: embedded chat template
+
+The upstream GGUFs embed an outdated chat template that silently degrades
+multi-turn agentic reasoning under llama.cpp (reasoning is dropped when tool
+results arrive, and `reasoning_effort` never reaches the model). Plain
+single-turn chat via Ollama works fine. If you use `llama-server`, pass the
+corrected template — mirrored in this project's HF repo as
+[`chat_template.jinja`](https://huggingface.co/bluehawana/DeepSeek-V4-Flash-0731-IQ2_M-GGUF/blob/main/chat_template.jinja):
+
+```bash
+llama-server -m DeepSeek-V4-Flash-0731-IQ2_M.gguf --jinja \
+  --chat-template-file ./chat_template.jinja \
+  --chat-template-kwargs '{"reasoning_effort":"max"}' \
+  --reasoning-format deepseek
+```
+
 ## Credits & license
 
 - Inspiration: [@rohanpaul_ai's post on X](https://x.com/rohanpaul_ai/status/2084458010307629118) — this whole project started from it

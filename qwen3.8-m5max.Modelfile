@@ -1,0 +1,6 @@
+# Qwen3.8-27B tuned for 128 GB Apple Silicon Macs.
+# The library default allocates a 262K-token context (~43 GB) which drags
+# decode to ~6 tok/s; capping at 32K restores full speed (~33 tok/s).
+#   ollama create qwen3.8:m5max -f qwen3.8-m5max.Modelfile
+FROM qwen3.8
+PARAMETER num_ctx 32768

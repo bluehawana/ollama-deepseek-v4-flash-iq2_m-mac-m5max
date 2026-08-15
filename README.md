@@ -113,6 +113,38 @@ llama-server -m DeepSeek-V4-Flash-0731-IQ2_M.gguf --jinja \
   --reasoning-format deepseek
 ```
 
+## Bonus: Qwen3.8-27B on the same Mac (the numbers nobody posts)
+
+Qwen3.8-27B benchmarks on X are all RTX 5090 / DGX Spark (~40 tok/s). On a
+128 GB M5 Max it does ~33 tok/s — but only after two fixes, because the
+defaults sabotage Macs:
+
+1. **Cap the context.** The library model allocates its full 262K-token
+   context (~43 GB); decode drops to ~6 tok/s. `qwen3.8-m5max.Modelfile` in
+   this repo caps it at 32K:
+   `ollama create qwen3.8:m5max -f qwen3.8-m5max.Modelfile`
+2. **Dial the reasoning.** Default `xhigh` effort can spend 8K+ tokens
+   thinking before answering. Pass `"think": "low"` via the API (or
+   `reasoning_effort` in clients that support it) for interactive work.
+3. Prefer the official `qwen3.8` quant: Unsloth's `UD-Q6_K_XL` decoded at
+   ~6 tok/s on Metal in our runs, and its strict chat template errors under
+   Claude Code (`ollama launch claude --model qwen3.8` works).
+
+Head-to-head on this machine, same coding task (TTL-LRU cache, 10 assertions),
+single pass each:
+
+| | Qwen3.8-27B `m5max` | DeepSeek-V4-Flash IQ2_M |
+|---|---|---|
+| Coding test | 10/10 pass | 10/10 pass |
+| Generation | 32.9 tok/s | 31.7 tok/s |
+| Tokens to solve | 3,502 | 2,574 |
+| Wall time | 109 s | 102 s |
+| RAM while loaded | ~20 GB | ~104 GB |
+| Extras | vision, Claude Code | deeper knowledge (284B) |
+
+Same speed, both correct: the 284B MoE reasons more efficiently; the 27B
+dense leaves 100 GB of RAM free and plugs into coding agents.
+
 ## Credits & license
 
 **We did not create, train, or quantize this model.** Our contribution is

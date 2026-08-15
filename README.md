@@ -46,6 +46,23 @@ The script checks your tools (installs llama.cpp via Homebrew if needed),
 downloads only the chosen quant's shards, merges them, imports into Ollama,
 smoke-tests the model, and offers to delete the ~200 GB of intermediate files.
 
+## Benchmark (MacBook Pro M5 Max, 128 GB)
+
+Measured via Ollama's `/api/generate` (its own `eval_count`/`eval_duration`
+fields), one pass per row:
+
+| Run                 | Prompt tok | Gen tok | Prefill tok/s | Gen tok/s | Total  |
+|---------------------|-----------:|--------:|--------------:|----------:|-------:|
+| Short answer        |         15 |     128 |          51.9 |  **33.9** |  4.2 s |
+| Short story         |         18 |     256 |          59.4 |  **33.6** |  8.0 s |
+| Essay               |         25 |     512 |          64.8 |  **33.3** | 15.8 s |
+| Long-prompt summary |      2,774 |      64 |     **544.9** |  **32.4** |  7.2 s |
+
+**~33 tokens/s generation** regardless of output length, **~545 tokens/s
+prompt processing** on a 2.7k-token prompt, ~4 s model load when warm
+(~25 s cold). Prefill on the tiny-prompt rows is timing noise; the 2,774-token
+run is the meaningful prefill figure.
+
 ## Tips
 
 - It's a reasoning model — you'll see `<think>…</think>` before answers.

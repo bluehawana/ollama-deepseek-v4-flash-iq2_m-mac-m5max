@@ -56,6 +56,7 @@ smoke-tests the model, and offers to delete the ~200 GB of intermediate files.
 
 ## Credits & license
 
+- Inspiration: [@rohanpaul_ai's post on X](https://x.com/rohanpaul_ai/status/2084458010307629118) — this whole project started from it
 - Base model: [deepseek-ai/DeepSeek-V4-Flash-0731](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731) (MIT)
 - Quantization + imatrix: [AtomicChat](https://huggingface.co/AtomicChat/DeepSeek-V4-Flash-0731-GGUF) (MIT)
 - Merge tooling: [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-gguf-split`

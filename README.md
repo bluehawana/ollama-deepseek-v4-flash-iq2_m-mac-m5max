@@ -128,7 +128,26 @@ defaults sabotage Macs:
    `reasoning_effort` in clients that support it) for interactive work.
 3. Prefer the official `qwen3.8` quant: Unsloth's `UD-Q6_K_XL` decoded at
    ~6 tok/s on Metal in our runs, and its strict chat template errors under
-   Claude Code (`ollama launch claude --model qwen3.8` works).
+   Claude Code.
+
+### Running Claude Code on local Qwen (the "system message" fix)
+
+Pointing Claude Code at Ollama (`ANTHROPIC_BASE_URL=http://localhost:11434`)
+fails with `500 system message must be at the beginning` — Claude Code injects
+system-role messages mid-conversation (agent roster and context updates), and
+Ollama's Anthropic-compatible endpoint only accepts a system message in first
+position. `ollama launch claude` does not fix it either.
+
+[`claude-ollama-shim.py`](claude-ollama-shim.py) (stdlib-only) rewrites those
+messages into tagged user-role context and streams everything else through:
+
+```bash
+python3 claude-ollama-shim.py &   # listens on :8901, forwards to :11434
+ANTHROPIC_BASE_URL=http://localhost:8901 ANTHROPIC_AUTH_TOKEN=ollama \
+    claude --model qwen3.8:m5max
+```
+
+Verified working with Claude Code v2.1.233 and Ollama 0.32.12.
 
 Head-to-head on this machine, same coding task (TTL-LRU cache, 10 assertions),
 single pass each:

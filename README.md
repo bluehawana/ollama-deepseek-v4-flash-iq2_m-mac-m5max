@@ -116,8 +116,19 @@ llama-server -m DeepSeek-V4-Flash-0731-IQ2_M.gguf --jinja \
 ## Bonus: Qwen3.8-27B on the same Mac (the numbers nobody posts)
 
 Qwen3.8-27B benchmarks on X are all RTX 5090 / DGX Spark (~40 tok/s). On a
-128 GB M5 Max it does ~33 tok/s — but only after two fixes, because the
-defaults sabotage Macs:
+128 GB M5 Max it does **59 tok/s — faster than the 5090 posts** — via Ollama's
+MLX backend:
+
+```bash
+ollama pull qwen3.8:27b-mlx
+ollama create qwen3.8:m5max-mlx -f qwen3.8-m5max-mlx.Modelfile
+```
+
+Measured sustained over a 7.7k-token generation (coding test, 10/10 pass):
+59.2 tok/s generation, ~745 tok/s prefill. The GGUF build (`qwen3.8`) does
+~33 tok/s on the same machine — MLX is ~1.6× faster on Apple Silicon.
+
+Whichever backend you use, two defaults sabotage Macs:
 
 1. **Cap the context.** The library model allocates its full 262K-token
    context (~43 GB); decode drops to ~6 tok/s. `qwen3.8-m5max.Modelfile` in
@@ -152,14 +163,13 @@ Verified working with Claude Code v2.1.233 and Ollama 0.32.12.
 Head-to-head on this machine, same coding task (TTL-LRU cache, 10 assertions),
 single pass each:
 
-| | Qwen3.8-27B `m5max` | DeepSeek-V4-Flash IQ2_M |
-|---|---|---|
-| Coding test | 10/10 pass | 10/10 pass |
-| Generation | 32.9 tok/s | 31.7 tok/s |
-| Tokens to solve | 3,502 | 2,574 |
-| Wall time | 109 s | 102 s |
-| RAM while loaded | ~20 GB | ~104 GB |
-| Extras | vision, Claude Code | deeper knowledge (284B) |
+| | Qwen3.8 `m5max-mlx` | Qwen3.8 `m5max` (GGUF) | DeepSeek-V4-Flash IQ2_M |
+|---|---|---|---|
+| Coding test | 10/10 pass | 10/10 pass | 10/10 pass |
+| Generation | **59.2 tok/s** | 32.9 tok/s | 31.7 tok/s |
+| Wall time | 134 s | 109 s | 102 s |
+| RAM while loaded | ~20 GB | ~20 GB | ~104 GB |
+| Extras | vision, Claude Code | vision, Claude Code | deeper knowledge (284B) |
 
 Same speed, both correct: the 284B MoE reasons more efficiently; the 27B
 dense leaves 100 GB of RAM free and plugs into coding agents.

@@ -1,0 +1,62 @@
+# Run DeepSeek-V4-Flash locally on a Mac (Ollama, 128 GB Apple Silicon)
+
+**TL;DR — one command, no cloning, no merging:**
+
+```bash
+ollama run hf.co/bluehawana/DeepSeek-V4-Flash-0731-IQ2_M-GGUF
+```
+
+That pulls a single-file IQ2_M quant (~104 GB) and runs it. Tested on a MacBook
+Pro M5 Max with 128 GB unified memory: loads in ~25 s, answers immediately.
+
+## Why this repo exists
+
+DeepSeek-V4-Flash GGUF quants (e.g.
+[AtomicChat/DeepSeek-V4-Flash-0731-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4-Flash-0731-GGUF))
+are published as **sharded** GGUF files. Ollama can't pull sharded GGUFs from
+the Hugging Face registry, and as of Ollama 0.32.12 `ollama create` fails on
+them locally too:
+
+```
+Error: split GGUF "...-00001-of-00004.gguf" has 1 shards, expected 4
+```
+
+The fix is to merge the shards with llama.cpp's `llama-gguf-split --merge` and
+import the single file. We did that once, re-hosted the merged file, and wrote
+this repo so you don't have to repeat it.
+
+## Requirements
+
+- Apple Silicon Mac with **128 GB unified memory** (the model alone is 103 GB)
+- **~110 GB free disk** for the one-command path
+  (~320 GB temporarily for the do-it-yourself path)
+- [Ollama](https://ollama.com) installed
+
+## Do-it-yourself path (works for any sharded GGUF repo)
+
+If you want a different quant, or the same recipe for another sharded model:
+
+```bash
+./setup.sh                                   # this model, IQ2_M
+REPO=AtomicChat/DeepSeek-V4-Flash-0731-GGUF QUANT=AD-IQ2_S \
+  MODEL_NAME=deepseek-v4-flash:iq2_s ./setup.sh   # smaller quant
+```
+
+The script checks your tools (installs llama.cpp via Homebrew if needed),
+downloads only the chosen quant's shards, merges them, imports into Ollama,
+smoke-tests the model, and offers to delete the ~200 GB of intermediate files.
+
+## Tips
+
+- It's a reasoning model — you'll see `<think>…</think>` before answers.
+- 103 GB of weights in 128 GB RAM leaves little KV-cache headroom. If long
+  chats get sluggish: `/set parameter num_ctx 8192` inside `ollama run`.
+- Smaller quants in the source repo (`AD-IQ2_S`, `AD-IQ2_XS`, `AD-IQ1_M_XL`)
+  trade quality for headroom; same recipe, change `QUANT=`.
+
+## Credits & license
+
+- Base model: [deepseek-ai/DeepSeek-V4-Flash-0731](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731) (MIT)
+- Quantization + imatrix: [AtomicChat](https://huggingface.co/AtomicChat/DeepSeek-V4-Flash-0731-GGUF) (MIT)
+- Merge tooling: [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-gguf-split`
+- This repo (scripts/docs): MIT

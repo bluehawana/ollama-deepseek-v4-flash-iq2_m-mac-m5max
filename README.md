@@ -48,6 +48,8 @@ smoke-tests the model, and offers to delete the ~200 GB of intermediate files.
 
 ## Benchmark (MacBook Pro M5 Max, 128 GB)
 
+![Benchmark: ~33 tok/s generation, 545 tok/s prefill, 3.9 s warm load](benchmark.svg)
+
 Measured via Ollama's `/api/generate` (its own `eval_count`/`eval_duration`
 fields), one pass per row:
 

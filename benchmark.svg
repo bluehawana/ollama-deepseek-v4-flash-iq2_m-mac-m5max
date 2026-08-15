@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <rect width="880" height="470" rx="8" fill="#F5F6F8"/>
+  <rect width="879" height="469" x="0.5" y="0.5" rx="8" fill="none" stroke="#E2E5EA"/>
+
+  <text x="24" y="40" font-size="18" font-weight="700" fill="#171A21">DeepSeek-V4-Flash-0731 · IQ2_M — local benchmark</text>
+  <text x="24" y="62" font-size="12" fill="#5A6270">MacBook Pro · Apple M5 Max · 128 GB unified memory · Ollama 0.32.12 · 2026-08-15</text>
+
+  <g>
+    <rect x="20" y="82" width="200" height="76" rx="6" fill="#FFFFFF" stroke="#E2E5EA"/>
+    <text x="36" y="116" font-size="24" font-weight="700" fill="#3D55CC">33.3 <tspan font-size="13" fill="#5A6270">tok/s</tspan></text>
+    <text x="36" y="140" font-size="11" fill="#5A6270">generation · mean of 4 runs</text>
+
+    <rect x="233" y="82" width="200" height="76" rx="6" fill="#FFFFFF" stroke="#E2E5EA"/>
+    <text x="249" y="116" font-size="24" font-weight="700" fill="#3D55CC">545 <tspan font-size="13" fill="#5A6270">tok/s</tspan></text>
+    <text x="249" y="140" font-size="11" fill="#5A6270">prefill · 2.7k-token prompt</text>
+
+    <rect x="446" y="82" width="200" height="76" rx="6" fill="#FFFFFF" stroke="#E2E5EA"/>
+    <text x="462" y="116" font-size="24" font-weight="700" fill="#3D55CC">3.9 <tspan font-size="13" fill="#5A6270">s</tspan></text>
+    <text x="462" y="140" font-size="11" fill="#5A6270">model load warm (~25 s cold)</text>
+
+    <rect x="659" y="82" width="200" height="76" rx="6" fill="#FFFFFF" stroke="#E2E5EA"/>
+    <text x="675" y="116" font-size="24" font-weight="700" fill="#3D55CC">104 <tspan font-size="13" fill="#5A6270">GB</tspan></text>
+    <text x="675" y="140" font-size="11" fill="#5A6270">284B MoE · 13B active/tok</text>
+  </g>
+
+  <text x="24" y="196" font-size="11" letter-spacing="1.2" fill="#5A6270">GENERATION SPEED BY RUN · TOKENS/SECOND</text>
+
+  <g stroke="#E7EAEF">
+    <line x1="60" y1="400" x2="856" y2="400" stroke="#D6DAE1"/>
+    <line x1="60" y1="352.5" x2="856" y2="352.5"/>
+    <line x1="60" y1="305" x2="856" y2="305"/>
+    <line x1="60" y1="257.5" x2="856" y2="257.5"/>
+    <line x1="60" y1="210" x2="856" y2="210"/>
+  </g>
+  <g font-size="11" fill="#5A6270" text-anchor="end">
+    <text x="52" y="404">0</text>
+    <text x="52" y="356">10</text>
+    <text x="52" y="309">20</text>
+    <text x="52" y="261">30</text>
+    <text x="52" y="214">40</text>
+  </g>
+
+  <g>
+    <rect x="111" y="239" width="78" height="161" rx="4" fill="#3D55CC"/>
+    <rect x="111" y="396" width="78" height="4" fill="#3D55CC"/>
+    <rect x="301" y="240.4" width="78" height="159.6" rx="4" fill="#3D55CC"/>
+    <rect x="301" y="396" width="78" height="4" fill="#3D55CC"/>
+    <rect x="491" y="241.8" width="78" height="158.2" rx="4" fill="#3D55CC"/>
+    <rect x="491" y="396" width="78" height="4" fill="#3D55CC"/>
+    <rect x="681" y="246.1" width="78" height="153.9" rx="4" fill="#3D55CC"/>
+    <rect x="681" y="396" width="78" height="4" fill="#3D55CC"/>
+  </g>
+
+  <g font-size="12" font-weight="600" fill="#171A21" text-anchor="middle">
+    <text x="150" y="230">33.9</text>
+    <text x="340" y="231">33.6</text>
+    <text x="530" y="233">33.3</text>
+    <text x="720" y="237">32.4</text>
+  </g>
+
+  <g font-size="11" fill="#5A6270" text-anchor="middle">
+    <text x="150" y="422">short</text><text x="150" y="437">128 tok out</text>
+    <text x="340" y="422">medium</text><text x="340" y="437">256 tok out</text>
+    <text x="530" y="422">long</text><text x="530" y="437">512 tok out</text>
+    <text x="720" y="422">2.7k prompt</text><text x="720" y="437">64 tok out</text>
+  </g>
+
+  <text x="24" y="462" font-size="10" fill="#8A93A2">Measured via Ollama /api/generate eval_count / eval_duration · single pass per run · reasoning tokens included</text>
+</svg>

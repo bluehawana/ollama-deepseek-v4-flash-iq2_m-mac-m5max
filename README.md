@@ -113,11 +113,10 @@ llama-server -m DeepSeek-V4-Flash-0731-IQ2_M.gguf --jinja \
   --reasoning-format deepseek
 ```
 
-## Bonus: Qwen3.8-27B on the same Mac (the numbers nobody posts)
+## Bonus: Qwen3.8-27B on the same Mac
 
 Qwen3.8-27B benchmarks on X are all RTX 5090 / DGX Spark (~40 tok/s). On a
-128 GB M5 Max it does **59 tok/s — faster than the 5090 posts** — via Ollama's
-MLX backend:
+128 GB M5 Max it does **59 tok/s** via Ollama's MLX backend:
 
 ```bash
 ollama pull qwen3.8:27b-mlx
@@ -128,7 +127,7 @@ Measured sustained over a 7.7k-token generation (coding test, 10/10 pass):
 59.2 tok/s generation, ~745 tok/s prefill. The GGUF build (`qwen3.8`) does
 ~33 tok/s on the same machine — MLX is ~1.6× faster on Apple Silicon.
 
-Whichever backend you use, two defaults sabotage Macs:
+Whichever backend you use, check these settings on a Mac:
 
 1. **Cap the context.** The library model allocates its full 262K-token
    context (~43 GB); decode drops to ~6 tok/s. `qwen3.8-m5max.Modelfile` in
@@ -171,7 +170,7 @@ single pass each:
 | RAM while loaded | ~20 GB | ~20 GB | ~104 GB |
 | Extras | vision, Claude Code | vision, Claude Code | deeper knowledge (284B) |
 
-Same speed, both correct: the 284B MoE reasons more efficiently; the 27B
+Similar speed and all correct: the 284B MoE reasons more efficiently; the 27B
 dense leaves 100 GB of RAM free and plugs into coding agents.
 
 ## Credits & license

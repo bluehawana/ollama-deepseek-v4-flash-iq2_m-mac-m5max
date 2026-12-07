@@ -170,7 +170,7 @@ single pass each:
 | RAM while loaded | ~20 GB | ~20 GB | ~104 GB |
 | Extras | vision, Claude Code | vision, Claude Code | deeper knowledge (284B) |
 
-Similar speed and all correct: the 284B MoE reasons more efficiently; the 27B
+All three pass. The two GGUF builds run at similar speed: the 284B MoE reasons more efficiently; the 27B
 dense leaves 100 GB of RAM free and plugs into coding agents.
 
 ## Credits & license
